@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book World | ค้นพบหนังสือเล่มโปรดของคุณ</title>
+  <!-- Google Fonts: Sarabun & Prompt สำหรับภาษาไทย และ Playfair Display สำหรับภาษาอังกฤษ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">
+        <img src="images/logo.png" alt="Book World Logo">
+        <span>Book World</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active">หน้าแรก</a>
+        <a href="#highlights" class="nav-link">จุดเด่น</a>
+        <a href="#products" class="nav-link">สินค้าแนะนำ</a>
+        <a href="#promotion" class="nav-link">โปรโมชั่น</a>
+        <a href="#contact" class="nav-link">ติดต่อเรา</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="ตะกร้าสินค้า">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="เปิดเมนู">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Full-Width Hero Banner -->
+  <section class="hero-section" id="home">
+    <div class="hero-wrapper">
+      <img src="images/banner.jpg" alt="Book World ค้นพบหนังสือเล่มโปรดของคุณ" class="hero-banner-img">
+      <!-- ลิงก์โปร่งใสครอบทับปุ่ม "เลือกซื้อสินค้า >" บนภาพแบนเนอร์ -->
+      <a href="#products" class="hero-hotspot-link" aria-label="เลือกซื้อสินค้า"></a>
+    </div>
+    <!-- ปุ่มเสริมสำหรับหน้าจอมือถือเพื่อให้กดง่าย -->
+    <div class="hero-mobile-cta">
+      <a href="#products" class="btn btn-primary">เลือกซื้อสินค้า &gt;</a>
+    </div>
+  </section>
+
+  <!-- 3. Highlights / Features (ใช้ไอคอน 3 ชิ้นบนพื้นหลังสีขาวสะอาด) -->
+  <section class="highlights-section" id="highlights">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Why Book World</span>
+        <h2>จุดเด่นและบริการของเรา</h2>
+        <p>ครบครันทุกหมวดหมู่ ทั้งหนังสือเรียน นิยาย การ์ตูน และหนังสือพัฒนาตนเอง พร้อมบริการหน้าร้านและออนไลน์</p>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="highlight-card">
+          <div class="icon-wrap">
+            <img src="images/icon-01.png" alt="หน้าร้านอบอุ่นและสั่งออนไลน์ได้ทุกวัน">
+          </div>
+          <h3>หน้าร้านอบอุ่น &amp; ช้อปออนไลน์</h3>
+          <p>แวะเลือกอ่านในบรรยากาศเป็นกันเองที่หน้าร้าน หรือสั่งซื้อออนไลน์จัดส่งรวดเร็วถึงหน้าบ้าน</p>
+        </div>
+
+        <div class="highlight-card">
+          <div class="icon-wrap">
+            <img src="images/icon-02.png" alt="หนังสือครบครันหลากหลายหมวดหมู่">
+          </div>
+          <h3>หนังสือครบทุกหมวดหมู่</h3>
+          <p>คัดสรรหนังสือคุณภาพ ทั้งหนังสือเรียน นิยาย การ์ตูน และหนังสือพัฒนาตนเอง ตอบโจทย์ทุกวัย</p>
+        </div>
+
+        <div class="highlight-card">
+          <div class="icon-wrap">
+            <img src="images/icon-03.png" alt="โปรโมชั่นและสิทธิพิเศษสำหรับนักอ่าน">
+          </div>
+          <h3>โปรโมชั่นคุ้มค่าตลอดปี</h3>
+          <p>รับส่วนลดพิเศษประจำเดือน และโปรโมชั่นจัดส่งฟรีเมื่อสั่งซื้อครบตามเงื่อนไขที่กำหนด</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Featured Products Grid (ภาพสินค้า 1:1 3 เล่ม) -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Bestsellers</span>
+        <h2>หนังสือแนะนำและสินค้าขายดี</h2>
+        <p>คัดสรรหนังสือคุณภาพที่ช่วยเติมแรงบันดาลใจและต่อยอดความคิดในทุกวัน</p>
+      </div>
+
+      <!-- แถบกรองหมวดหมู่หนังสือ -->
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab-btn active" data-category="all">ทั้งหมด</button>
+        <button class="tab-btn" data-category="self-help">พัฒนาตนเอง</button>
+        <button class="tab-btn" data-category="textbook">หนังสือเรียน</button>
+        <button class="tab-btn" data-category="novel">นิยาย</button>
+        <button class="tab-btn" data-category="comic">การ์ตูน</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- สินค้าที่ 1 -->
+        <article class="product-card" data-category="self-help">
+          <div class="product-img-box">
+            <span class="badge-accent">ขายดี</span>
+            <img src="images/product-01.jpg" alt="Give and Take พลังแห่งการให้ และรับ">
+          </div>
+          <div class="product-info">
+            <span class="product-cat">หนังสือพัฒนาตนเอง</span>
+            <h3>Give and Take พลังแห่งการให้ และรับ</h3>
+            <p class="product-desc">ค้นพบความสำเร็จที่ยั่งยืนผ่านมุมมองของการเป็นผู้ให้และผู้รับ โดย Adam Grant</p>
+            <div class="product-footer">
+              <span class="price">290 บาท</span>
+              <button class="btn btn-primary add-to-cart" data-name="Give and Take" data-price="290">
+                + ใส่ตะกร้า
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- สินค้าที่ 2 -->
+        <article class="product-card" data-category="self-help">
+          <div class="product-img-box">
+            <span class="badge-accent">แนะนำ</span>
+            <img src="images/product-02.jpg" alt="สิ่งที่เรียนรู้จากชีวิต โดย คิดมาก">
+          </div>
+          <div class="product-info">
+            <span class="product-cat">หนังสือพัฒนาตนเอง / บทความ</span>
+            <h3>สิ่งที่เรียนรู้จากชีวิต (40 บทเรียนสำคัญ)</h3>
+            <p class="product-desc">40 บทเรียนสำคัญที่สุดที่เราเรียนรู้ได้จากชีวิต โดย คิดมาก (Springbooks)</p>
+            <div class="product-footer">
+              <span class="price">255 บาท</span>
+              <button class="btn btn-primary add-to-cart" data-name="สิ่งที่เรียนรู้จากชีวิต" data-price="255">
+                + ใส่ตะกร้า
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- สินค้าที่ 3 -->
+        <article class="product-card" data-category="self-help">
+          <div class="product-img-box">
+            <span class="badge-accent">ยอดนิยม</span>
+            <img src="images/product-03.jpg" alt="Good Vibes, Good Life ใช้คลื่นพลังบวกดึงดูดพลังสุข">
+          </div>
+          <div class="product-info">
+            <span class="product-cat">หนังสือพัฒนาตนเอง</span>
+            <h3>Good Vibes, Good Life ใช้คลื่นพลังบวกดึงดูดพลังสุข</h3>
+            <p class="product-desc">หนังสือดีเพื่อชีวิตที่ดีกว่า เปลี่ยนวิธีคิดและดึงดูดพลังงานบวกเข้าสู่ชีวิต</p>
+            <div class="product-footer">
+              <span class="price">275 บาท</span>
+              <button class="btn btn-primary add-to-cart" data-name="Good Vibes, Good Life" data-price="275">
+                + ใส่ตะกร้า
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Special Promotion Showcase (Split Layout 2 คอลัมน์) -->
+  <section class="promotion-section" id="promotion">
+    <div class="container">
+      <div class="promo-card">
+        <div class="promo-image">
+          <img src="images/promotion.jpg" alt="โปรโมชั่นพิเศษ Book World">
+        </div>
+        <div class="promo-content">
+          <span class="badge-accent">โปรโมชั่นพิเศษประจำเดือน</span>
+          <h2>เติมแรงบันดาลใจกับชุดหนังสือแนะนำ ราคาพิเศษ!</h2>
+          <p>
+            เลือกซื้อหนังสือครบทุกหมวดหมู่ ทั้งหนังสือเรียน นิยาย การ์ตูน และหนังสือพัฒนาตนเอง 
+            รับส่วนลดทันทีสูงสุด 15% พร้อมบริการห่อปกฟรีและจัดส่งฟรีทั่วประเทศเมื่อสั่งซื้อครบ 500 บาท
+          </p>
+          <ul class="promo-list">
+            <li>ใช้ได้ทั้งการสั่งซื้อออนไลน์และหน้าร้าน Book World</li>
+            <li>สะสมแต้มสมาชิกเพื่อแลกรับหนังสือฟรีในครั้งถัดไป</li>
+          </ul>
+          <div class="promo-actions">
+            <a href="#products" class="btn btn-primary">เลือกช้อปโปรโมชั่นนี้</a>
+            <button class="btn btn-outline" id="copyPromoBtn">คัดลอกโค้ด: BOOKWORLD15</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Footer & Contact -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="images/logo.png" alt="Book World Logo">
+          <h3>Book World</h3>
+        </div>
+        <p>
+          ค้นพบหนังสือเล่มโปรดของคุณ เลือกอ่าน เลือกซื้อ และเติมแรงบันดาลใจได้ทุกวัน 
+          ศูนย์รวมหนังสือเรียน นิยาย การ์ตูน และหนังสือพัฒนาตนเอง
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>หมวดหมู่หนังสือ</h4>
+        <ul>
+          <li><a href="#products">หนังสือพัฒนาตนเอง</a></li>
+          <li><a href="#products">หนังสือเรียนและคู่มือสอบ</a></li>
+          <li><a href="#products">นิยายไทยและนิยายแปล</a></li>
+          <li><a href="#products">การ์ตูนและไลท์โนเวล</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>ติดต่อเรา &amp; พิกัดหน้าร้าน</h4>
+        <p>เปิดให้บริการทุกวัน: 09:00 – 20:00 น.</p>
+        <p>โทร: 02-123-4567 | LINE: @bookworld</p>
+        <p>อีเมล: contact@bookworld.co.th</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Book World. สงวนลิขสิทธิ์ทั้งหมด.</p>
+    </div>
+  </footer>
+
+  <!-- Modal ตะกร้าสินค้าแบบย่อ -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-modal-content">
+      <div class="cart-modal-header">
+        <h3>ตะกร้าหนังสือของคุณ</h3>
+        <button class="close-modal" id="closeCartModal">&times;</button>
+      </div>
+      <div class="cart-items-list" id="cartItemsList">
+        <p class="empty-cart-msg">ยังไม่มีหนังสือในตะกร้า</p>
+      </div>
+      <div class="cart-modal-footer">
+        <div class="cart-total">
+          <span>ยอดรวมทั้งหมด:</span>
+          <strong id="cartTotalPrice">0 บาท</strong>
+        </div>
+        <button class="btn btn-primary full-width" id="checkoutBtn">ดำเนินการสั่งซื้อ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">เพิ่มหนังสือลงตะกร้าเรียบร้อยแล้ว</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,550 @@
+/* =========================================
+   1. CSS Variables & Color Palette
+   ========================================= */
+:root {
+  --bg-primary: #FAF7F0;      /* สีพื้นหลังหลัก ครีมอ่อนโทนอุ่น */
+  --bg-secondary: #F0EAE0;    /* สีพื้นหลังรอง เบจ/ทรายอ่อน */
+  --bg-white: #FFFFFF;        /* สีขาวสะอาดสำหรับส่วนไอคอน */
+  --text-primary: #1E293B;    /* สีข้อความหลัก เทาเข้มอมน้ำเงิน */
+  --text-heading: #184B75;    /* สีหัวข้อหลัก น้ำเงินเข้ม */
+  --text-muted: #5C4D42;      /* สีข้อความรอง น้ำตาลเข้มโทนอุ่น */
+  --btn-primary: #1D4D76;     /* สีปุ่มกดหลัก */
+  --btn-hover: #133654;       /* สีปุ่มกดเมื่อชี้เมาส์ */
+  --accent-color: #E87E25;    /* สีเน้นจุดสนใจ ส้มอบอุ่น */
+  --border-light: rgba(24, 75, 117, 0.12);
+  --shadow-soft: 0 8px 24px rgba(24, 75, 117, 0.08);
+  --shadow-hover: 0 14px 32px rgba(24, 75, 117, 0.14);
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 50px;
+  --transition: all 0.3s ease;
+}
+
+/* =========================================
+   2. Reset & Base Typography
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .brand-logo span {
+  font-family: 'Prompt', sans-serif;
+  color: var(--text-heading);
+  line-height: 1.3;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   3. Buttons & Badges
+   ========================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  font-family: 'Prompt', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--btn-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(29, 77, 118, 0.25);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--btn-primary);
+  color: var(--btn-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--btn-primary);
+  color: #FFFFFF;
+}
+
+.badge-accent {
+  display: inline-block;
+  background-color: var(--accent-color);
+  color: #FFFFFF;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+}
+
+/* =========================================
+   4. Sticky Navbar
+   ========================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(250, 247, 240, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-light);
+  transition: var(--transition);
+}
+
+.navbar.scrolled {
+  box-shadow: 0 4px 20px rgba(24, 75, 117, 0.08);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo img {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-logo span {
+  font-family: 'Playfair Display', 'Prompt', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-link {
+  font-family: 'Prompt', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  position: relative;
+  padding: 4px 0;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2.5px;
+  background-color: var(--accent-color);
+  transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-heading);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cart-btn {
+  position: relative;
+  background-color: var(--bg-secondary);
+  color: var(--text-heading);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cart-btn:hover {
+  background-color: var(--btn-primary);
+  color: #FFFFFF;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--accent-color);
+  color: #FFFFFF;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.mobile-toggle span {
+  width: 25px;
+  height: 2.5px;
+  background-color: var(--text-heading);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* =========================================
+   5. Hero Banner Section
+   ========================================= */
+.hero-section {
+  background-color: var(--bg-primary);
+  width: 100%;
+}
+
+.hero-wrapper {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.hero-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* พื้นที่กดทับปุ่ม "เลือกซื้อสินค้า >" บนภาพแบนเนอร์ */
+.hero-hotspot-link {
+  position: absolute;
+  left: 41%;
+  bottom: 9%;
+  width: 18%;
+  height: 15%;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.hero-hotspot-link:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 3px rgba(232, 126, 37, 0.5);
+}
+
+.hero-mobile-cta {
+  display: none;
+  text-align: center;
+  padding: 20px 16px 8px;
+}
+
+/* =========================================
+   6. Section Header Common Style
+   ========================================= */
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 8px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* =========================================
+   7. Highlights Section (พื้นหลังสีขาวสะอาด)
+   ========================================= */
+.highlights-section {
+  background-color: var(--bg-white);
+  padding: 80px 0;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.highlight-card {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  text-align: center;
+  border: 1px solid var(--border-light);
+  transition: var(--transition);
+}
+
+.highlight-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  background-color: var(--bg-white);
+}
+
+.icon-wrap {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.highlight-card:hover .icon-wrap {
+  transform: scale(1.06);
+}
+
+.icon-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.highlight-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.highlight-card p {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+/* =========================================
+   8. Featured Products Grid (1:1 Square Cards)
+   ========================================= */
+.products-section {
+  padding: 84px 0;
+  background-color: var(--bg-primary);
+}
+
+.category-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.tab-btn {
+  background-color: var(--bg-secondary);
+  color: var(--text-muted);
+  border: none;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+  background-color: var(--btn-primary);
+  color: #FFFFFF;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.product-card {
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-light);
+  transition: var(--transition);
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.product-img-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--bg-white);
+}
+
+.product-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-img-box img {
+  transform: scale(1.04);
+}
+
+.product-img-box .badge-accent {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+}
+
+.product-info {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-cat {
+  font-size: 0.85rem;
+  color: var(--accent-color);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.product-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.product-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+}
+
+.price {
+  font-family: 'Prompt', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+/* =========================================
+   9. Promotion Showcase (2-Column Split)
+   ========================================= */
+.promotion-section {
+  padding: 40px 0 90px;
+  background-color: var(--bg-primary);
+}
+
+.promo-card {
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-light);
+}
+
+.promo-image {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.promo-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.promo-content {
+  padding: 48px;
+}
+
+.promo-
